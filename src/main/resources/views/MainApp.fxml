@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainAppController">
+    <left>
+        <VBox spacing="12" style="-fx-background-color: #f4f4f4; -fx-padding: 15;">
+            <Label text="Add New Task" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+            <TextField fx:id="titleField" promptText="Task Title"/>
+            <ComboBox fx:id="statusComboBox" promptText="Status" prefWidth="200"/>
+            <TextField fx:id="addedByField" promptText="Added By"/>
+            <DatePicker fx:id="datePicker" promptText="Creation Date" prefWidth="200"/>
+            <Button text="Add Task" onAction="#handleAddTask" prefWidth="200" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Separator />
+
+            <Label text="Advanced Analysis" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+            <Button text="Tasks by Ali (Sorted)" onAction="#showTasksByAli" prefWidth="200"/>
+            <Button text="Earliest 4 Tasks" onAction="#showEarliestFourTasks" prefWidth="200"/>
+            <Button text="Starts with 'a' (7 chars)" onAction="#showTasksStartsA_7Chars" prefWidth="200"/>
+            <Button text="Most Active User" onAction="#showMostActiveUser" prefWidth="200"/>
+            <Button text="Open/Closed Count" onAction="#showStatusCounts" prefWidth="200"/>
+            <Button text="Sami's Tasks Count" onAction="#showSamiTasksCount" prefWidth="200"/>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button text="View All Tasks (Reset)" onAction="#updateUI" prefWidth="200" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <ListView fx:id="taskListView" VBox.vgrow="ALWAYS" style="-fx-font-family: 'Consolas'; -fx-font-size: 14px;"/>
+            <Label fx:id="totalTasksLabel" text="Total Tasks: 0" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+
+<MenuBar fx:id="menuBar" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MenuBarController">
+    <menus>
+        <Menu text="File">
+            <items>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </items>
+        </Menu>
+
+        <Menu text="Appearance">
+            <items>
+                <Menu text="Font Family">
+                    <items>
+                        <MenuItem text="Arial" onAction="#setFontArial"/>
+                        <MenuItem text="Times New Roman" onAction="#setFontTimes"/>
+                    </items>
+                </Menu>
+                <Menu text="Font Size">
+                    <items>
+                        <MenuItem text="Large" onAction="#setFontLarge"/>
+                        <MenuItem text="Normal" onAction="#setFontNormal"/>
+                    </items>
+                </Menu>
+                <Menu text="Font Style">
+                    <items>
+                        <MenuItem text="Bold" onAction="#setFontBold"/>
+                    </items>
+                </Menu>
+            </items>
+        </Menu>
+
+        <Menu text="Help">
+            <items>
+                <MenuItem text="About" onAction="#showAbout"/>
+            </items>
+        </Menu>
+    </menus>
+</MenuBar>
